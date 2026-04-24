@@ -1,0 +1,27 @@
+# render.yaml — Render.com deployment configuration
+services:
+  # Backend API Service
+  - type: web
+    name: skillvault-api
+    env: python
+    region: oregon  # Choose: oregon, frankfurt, singapore
+    plan: free  # Options: free, starter, standard
+    buildCommand: |
+      pip install -r requirements.txt
+      python -m spacy download en_core_web_sm
+    startCommand: gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false  # Set manually in Render dashboard
+      - key: DATABASE_NAME
+        value: skillvault
+      - key: OPENAI_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: https://your-frontend-domain.vercel.app
+      - key: SECRET_KEY
+        generateValue: true  # Auto-generate secure key
+    autoDeploy: true  # Deploy on every push to main branch

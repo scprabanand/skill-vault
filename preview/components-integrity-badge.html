@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+body { background: var(--bg-base); padding: 24px; font-family: var(--font-body); display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.integrity-badge {
+  background: var(--bg-elevated); border: 1px solid var(--status-verified-border);
+  border-radius: 8px; padding: 14px 16px; width: 280px;
+}
+.badge-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.shield { color: var(--emerald-500); }
+.badge-title { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--emerald-400); }
+.hash-block { background: rgba(0,194,255,0.06); border: 1px solid rgba(0,194,255,0.15); border-radius: 5px; padding: 8px 10px; }
+.hash-label { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 4px; }
+.hash-value { font-family: var(--font-mono); font-size: 10px; color: var(--cyan-400); word-break: break-all; line-height: 1.5; }
+.badge-meta { margin-top: 10px; font-size: 11px; color: var(--fg-muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="integrity-badge">
+  <div class="badge-header">
+    <i data-lucide="shield-check" class="shield" style="width:18px;height:18px"></i>
+    <span class="badge-title">Achievement Verified</span>
+  </div>
+  <div class="hash-block">
+    <div class="hash-label">SHA-256 Integrity Hash</div>
+    <div class="hash-value">a3f8d2c19e4b7065f1a2839d4c6e8f0b2a1d3e5c7f9b0d2e4f6a8c0b2d4e6f8a0</div>
+  </div>
+  <div class="badge-meta">
+    <span>Ethereum Fundamentals</span>
+    <span>Apr 10, 2026</span>
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

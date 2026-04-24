@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-full); border: 1px solid; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.dot { width: 7px; height: 7px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip" style="background:var(--status-verified-bg);border-color:var(--status-verified-border);color:var(--status-verified)">
+    <div class="dot" style="background:var(--status-verified)"></div>Verified
+  </div>
+  <div class="chip" style="background:var(--status-inprogress-bg);border-color:var(--status-inprogress-border);color:var(--status-inprogress)">
+    <div class="dot" style="background:var(--status-inprogress)"></div>In Progress
+  </div>
+  <div class="chip" style="background:var(--status-pending-bg);border-color:var(--status-pending-border);color:var(--status-pending)">
+    <div class="dot" style="background:var(--status-pending)"></div>Pending
+  </div>
+</div>
+<div class="row">
+  <div class="chip" style="background:var(--status-auditing-bg);border-color:var(--status-auditing-border);color:var(--status-auditing)">
+    <div class="dot" style="background:var(--status-auditing);animation:pulse 1.2s ease-in-out infinite"></div>Auditing
+  </div>
+  <div class="chip" style="background:var(--status-deadline-bg);border-color:var(--status-deadline-border);color:var(--status-deadline)">
+    <div class="dot" style="background:var(--status-deadline)"></div>Deadline Soon
+  </div>
+  <div class="chip" style="background:var(--status-overdue-bg);border-color:var(--status-overdue-border);color:var(--status-overdue)">
+    <div class="dot" style="background:var(--status-overdue)"></div>Overdue
+  </div>
+</div>
+<style>
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+</style>
+</body>
+</html>

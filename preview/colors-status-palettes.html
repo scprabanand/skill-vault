@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
+.swatch { border-radius: var(--radius-md); height: 56px; display: flex; align-items: flex-end; padding: 6px 8px; }
+.swatch span { font-size: 10px; font-family: var(--font-mono); font-weight: 500; color: rgba(255,255,255,0.7); }
+.swatch span.dark { color: rgba(0,0,0,0.6); }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin: 14px 0 6px; }
+</style>
+</head>
+<body>
+<div class="section-label">Emerald — Verified</div>
+<div class="grid">
+  <div class="swatch" style="background:#ECFDF5"><span class="dark">50</span></div>
+  <div class="swatch" style="background:#D1FAE5"><span class="dark">100</span></div>
+  <div class="swatch" style="background:#34D399"><span>400</span></div>
+  <div class="swatch" style="background:#10B981"><span>500 ●</span></div>
+  <div class="swatch" style="background:#022C22"><span>900</span></div>
+</div>
+<div class="section-label">Indigo — In Progress</div>
+<div class="grid">
+  <div class="swatch" style="background:#EEF2FF"><span class="dark">50</span></div>
+  <div class="swatch" style="background:#E0E7FF"><span class="dark">100</span></div>
+  <div class="swatch" style="background:#818CF8"><span>400</span></div>
+  <div class="swatch" style="background:#6366F1"><span>500 ●</span></div>
+  <div class="swatch" style="background:#1E1B4B"><span>900</span></div>
+</div>
+<div class="section-label">Amber — Deadline</div>
+<div class="grid">
+  <div class="swatch" style="background:#FFFBEB"><span class="dark">50</span></div>
+  <div class="swatch" style="background:#FEF3C7"><span class="dark">100</span></div>
+  <div class="swatch" style="background:#FBBF24"><span class="dark">400</span></div>
+  <div class="swatch" style="background:#F59E0B"><span>500 ●</span></div>
+  <div class="swatch" style="background:#451A03"><span>900</span></div>
+</div>
+<div class="section-label">Rose — Overdue / Error</div>
+<div class="grid">
+  <div class="swatch" style="background:#FFF1F2"><span class="dark">50</span></div>
+  <div class="swatch" style="background:#FFE4E6"><span class="dark">100</span></div>
+  <div class="swatch" style="background:#FB7185"><span>400</span></div>
+  <div class="swatch" style="background:#F43F5E"><span>500 ●</span></div>
+  <div class="swatch" style="background:#4C0519"><span>900</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+/* ============================================================
+   SKILL-VAULT ORCHESTRATOR — Design Tokens
+   colors_and_type.css
+   ============================================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================
+   BASE COLOR PALETTE
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --bg-base:        #0B0F1A;
+  --bg-surface:     #111827;
+  --bg-elevated:    #1A2236;
+  --bg-overlay:     rgba(11, 15, 26, 0.85);
+
+  /* Borders */
+  --border-subtle:  #1E2A3A;
+  --border-default: #2A3347;
+  --border-strong:  #3B4F6E;
+
+  /* Foreground / Text */
+  --fg-primary:     #F1F5F9;
+  --fg-secondary:   #94A3B8;
+  --fg-muted:       #4B5C70;
+  --fg-inverse:     #0B0F1A;
+
+  /* Brand / Primary */
+  --cyan-50:        #E0F9FF;
+  --cyan-100:       #BAF2FF;
+  --cyan-200:       #7AE6FF;
+  --cyan-400:       #22D3EE;
+  --cyan-500:       #00C2FF;
+  --cyan-600:       #0099CC;
+  --cyan-700:       #006B8F;
+  --cyan-900:       #002B38;
+
+  /* Emerald — Verified / Success */
+  --emerald-50:     #ECFDF5;
+  --emerald-100:    #D1FAE5;
+  --emerald-400:    #34D399;
+  --emerald-500:    #10B981;
+  --emerald-600:    #059669;
+  --emerald-900:    #022C22;
+
+  /* Indigo — In Progress */
+  --indigo-50:      #EEF2FF;
+  --indigo-100:     #E0E7FF;
+  --indigo-400:     #818CF8;
+  --indigo-500:     #6366F1;
+  --indigo-600:     #4F46E5;
+  --indigo-900:     #1E1B4B;
+
+  /* Amber — Deadline / Warning */
+  --amber-50:       #FFFBEB;
+  --amber-100:      #FEF3C7;
+  --amber-400:      #FBBF24;
+  --amber-500:      #F59E0B;
+  --amber-600:      #D97706;
+  --amber-900:      #451A03;
+
+  /* Rose — Error / Overdue */
+  --rose-50:        #FFF1F2;
+  --rose-100:       #FFE4E6;
+  --rose-400:       #FB7185;
+  --rose-500:       #F43F5E;
+  --rose-600:       #E11D48;
+  --rose-900:       #4C0519;
+
+  /* Slate — Pending / Neutral */
+  --slate-400:      #94A3B8;
+  --slate-500:      #64748B;
+  --slate-600:      #475569;
+  --slate-700:      #334155;
+  --slate-800:      #1E293B;
+  --slate-900:      #0F172A;
+
+  /* ============================================================
+     SEMANTIC COLOR TOKENS
+     ============================================================ */
+
+  /* Status */
+  --status-verified:     var(--emerald-500);
+  --status-verified-bg:  rgba(16, 185, 129, 0.12);
+  --status-verified-border: rgba(16, 185, 129, 0.3);
+
+  --status-inprogress:     var(--indigo-500);
+  --status-inprogress-bg:  rgba(99, 102, 241, 0.12);
+  --status-inprogress-border: rgba(99, 102, 241, 0.3);
+
+  --status-pending:     var(--slate-500);
+  --status-pending-bg:  rgba(100, 116, 139, 0.10);
+  --status-pending-border: rgba(100, 116, 139, 0.25);
+
+  --status-auditing:     var(--cyan-500);
+  --status-auditing-bg:  rgba(0, 194, 255, 0.10);
+  --status-auditing-border: rgba(0, 194, 255, 0.3);
+
+  --status-overdue:     var(--rose-500);
+  --status-overdue-bg:  rgba(244, 63, 94, 0.10);
+  --status-overdue-border: rgba(244, 63, 94, 0.3);
+
+  --status-deadline:     var(--amber-500);
+  --status-deadline-bg:  rgba(245, 158, 11, 0.10);
+  --status-deadline-border: rgba(245, 158, 11, 0.3);
+
+  /* Interactive */
+  --color-primary:       var(--cyan-500);
+  --color-primary-hover: var(--cyan-400);
+  --color-primary-dim:   rgba(0, 194, 255, 0.15);
+
+  --color-focus-ring:    var(--cyan-500);
+
+  /* Surfaces */
+  --card-bg:        var(--bg-elevated);
+  --card-border:    var(--border-default);
+  --card-radius:    8px;
+  --card-shadow:    0 1px 3px rgba(0,0,0,0.4);
+  --card-shadow-hover: 0 4px 12px rgba(0,0,0,0.5);
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+
+  /* Font Families */
+  --font-display:  'Space Grotesk', system-ui, sans-serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Font Sizes */
+  --text-xs:    11px;
+  --text-sm:    13px;
+  --text-base:  15px;
+  --text-md:    16px;
+  --text-lg:    18px;
+  --text-xl:    22px;
+  --text-2xl:   28px;
+  --text-3xl:   36px;
+  --text-4xl:   48px;
+
+  /* Font Weights */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Line Heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.65;
+
+  /* Letter Spacing */
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;
+  --tracking-widest:   0.12em;
+
+  /* ============================================================
+     SPACING SCALE (8px base grid)
+     ============================================================ */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+
+  /* ============================================================
+     BORDER RADIUS
+     ============================================================ */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     SHADOWS / ELEVATION
+     ============================================================ */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.55);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.65);
+  --shadow-modal: 0 8px 32px rgba(0,0,0,0.6);
+
+  /* Focus shadow */
+  --shadow-focus: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--cyan-500);
+
+  /* ============================================================
+     SEMANTIC TYPOGRAPHY ROLES
+     ============================================================ */
+  --h1-font:        var(--font-display);
+  --h1-size:        var(--text-4xl);
+  --h1-weight:      var(--weight-bold);
+  --h1-leading:     var(--leading-tight);
+  --h1-tracking:    var(--tracking-tight);
+  --h1-color:       var(--fg-primary);
+
+  --h2-font:        var(--font-display);
+  --h2-size:        var(--text-3xl);
+  --h2-weight:      var(--weight-semibold);
+  --h2-leading:     var(--leading-tight);
+  --h2-tracking:    var(--tracking-tight);
+  --h2-color:       var(--fg-primary);
+
+  --h3-font:        var(--font-display);
+  --h3-size:        var(--text-xl);
+  --h3-weight:      var(--weight-semibold);
+  --h3-leading:     var(--leading-snug);
+  --h3-color:       var(--fg-primary);
+
+  --h4-font:        var(--font-display);
+  --h4-size:        var(--text-lg);
+  --h4-weight:      var(--weight-medium);
+  --h4-leading:     var(--leading-snug);
+  --h4-color:       var(--fg-primary);
+
+  --label-font:     var(--font-body);
+  --label-size:     var(--text-xs);
+  --label-weight:   var(--weight-semibold);
+  --label-tracking: var(--tracking-widest);
+  --label-color:    var(--fg-secondary);
+
+  --body-font:      var(--font-body);
+  --body-size:      var(--text-base);
+  --body-weight:    var(--weight-regular);
+  --body-leading:   var(--leading-normal);
+  --body-color:     var(--fg-secondary);
+
+  --code-font:      var(--font-mono);
+  --code-size:      var(--text-xs);
+  --code-weight:    var(--weight-medium);
+  --code-color:     var(--cyan-400);
+  --code-bg:        rgba(0, 194, 255, 0.07);
+
+  /* ============================================================
+     TRANSITIONS
+     ============================================================ */
+  --ease-default:   cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:  150ms;
+  --duration-base:  250ms;
+  --duration-slow:  350ms;
+
+  --transition-default: var(--duration-base) var(--ease-default);
+  --transition-fast:    var(--duration-fast) var(--ease-default);
+}
+
+/* ============================================================
+   BASE RESET + GLOBAL STYLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--bg-base);
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+/* Typography scale */
+h1 { font-family: var(--h1-font); font-size: var(--h1-size); font-weight: var(--h1-weight); line-height: var(--h1-leading); letter-spacing: var(--h1-tracking); color: var(--h1-color); }
+h2 { font-family: var(--h2-font); font-size: var(--h2-size); font-weight: var(--h2-weight); line-height: var(--h2-leading); letter-spacing: var(--h2-tracking); color: var(--h2-color); }
+h3 { font-family: var(--h3-font); font-size: var(--h3-size); font-weight: var(--h3-weight); line-height: var(--h3-leading); color: var(--h3-color); }
+h4 { font-family: var(--h4-font); font-size: var(--h4-size); font-weight: var(--h4-weight); line-height: var(--h4-leading); color: var(--h4-color); }
+p  { font-family: var(--body-font); font-size: var(--body-size); line-height: var(--body-leading); color: var(--body-color); }
+
+code, pre, .mono {
+  font-family: var(--code-font);
+  font-size: var(--code-size);
+  color: var(--code-color);
+  background: var(--code-bg);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+}
+
+/* Label utility */
+.label {
+  font-family: var(--label-font);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-tracking);
+  color: var(--label-color);
+  text-transform: uppercase;
+}
+
+/* Focus */
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); }

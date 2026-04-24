@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.swatch { border-radius: var(--radius-md); height: 56px; display: flex; align-items: flex-end; padding: 6px 8px; }
+.swatch span { font-size: 10px; font-family: var(--font-mono); font-weight: 500; color: rgba(255,255,255,0.7); }
+.section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin: 14px 0 6px; }
+</style>
+</head>
+<body>
+<div class="section-label">Primary — Cyan</div>
+<div class="grid">
+  <div class="swatch" style="background:#E0F9FF"><span style="color:#0B0F1A">50</span></div>
+  <div class="swatch" style="background:#BAF2FF"><span style="color:#0B0F1A">100</span></div>
+  <div class="swatch" style="background:#7AE6FF"><span style="color:#0B0F1A">200</span></div>
+  <div class="swatch" style="background:#22D3EE"><span>400</span></div>
+  <div class="swatch" style="background:#00C2FF"><span>500 ●</span></div>
+</div>
+<div class="grid" style="margin-top:8px">
+  <div class="swatch" style="background:#0099CC"><span>600</span></div>
+  <div class="swatch" style="background:#006B8F"><span>700</span></div>
+  <div class="swatch" style="background:#003D52"><span>800</span></div>
+  <div class="swatch" style="background:#002B38"><span>900</span></div>
+  <div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.row { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px; }
+button { font-family: var(--font-body); cursor: pointer; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; padding: 8px 16px; transition: all 150ms ease; }
+.btn-primary { background: var(--cyan-500); color: #0B0F1A; }
+.btn-primary:hover { background: var(--cyan-400); }
+.btn-secondary { background: transparent; color: var(--cyan-500); border: 1px solid var(--cyan-500); }
+.btn-ghost { background: transparent; color: var(--fg-secondary); border: 1px solid var(--border-default); }
+.btn-danger { background: transparent; color: var(--rose-500); border: 1px solid var(--rose-500); }
+.btn-success { background: var(--emerald-500); color: #022C22; }
+.btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 5px; }
+.btn-lg { padding: 11px 24px; font-size: 15px; }
+.btn-disabled { opacity: 0.35; cursor: not-allowed; background: var(--cyan-500); color: #0B0F1A; }
+.btn-icon { display: flex; align-items: center; gap: 6px; }
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div class="label">Variants</div>
+<div class="row">
+  <button class="btn-primary">Start Task</button>
+  <button class="btn-secondary">Submit Proof</button>
+  <button class="btn-ghost">View Details</button>
+  <button class="btn-danger">Remove Goal</button>
+  <button class="btn-success">Verified ✓</button>
+</div>
+<div class="label">Sizes</div>
+<div class="row">
+  <button class="btn-primary btn-sm">Small</button>
+  <button class="btn-primary">Default</button>
+  <button class="btn-primary btn-lg">Large</button>
+  <button class="btn-primary btn-disabled" disabled>Disabled</button>
+</div>
+<div class="label">With Icon</div>
+<div class="row">
+  <button class="btn-primary btn-icon"><i data-lucide="upload" style="width:14px;height:14px"></i>Submit Proof</button>
+  <button class="btn-secondary btn-icon"><i data-lucide="target" style="width:14px;height:14px"></i>Set Goal</button>
+  <button class="btn-ghost btn-icon"><i data-lucide="shield-check" style="width:14px;height:14px"></i>Integrity Hash</button>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

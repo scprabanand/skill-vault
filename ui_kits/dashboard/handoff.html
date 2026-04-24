@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skill-Vault — Claude Code Handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:#0B0F1A;color:#F1F5F9;font-family:'DM Sans',sans-serif;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#2A3347;border-radius:3px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.container{max-width:1100px;margin:0 auto;padding:40px 32px 80px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif}
+.code-block{background:#060A12;border:1px solid #1E2A3A;border-radius:8px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;overflow-x:auto;position:relative}
+.code-block .k{color:#00C2FF}   /* keyword */
+.code-block .s{color:#10B981}   /* string */
+.code-block .c{color:#4B5C70}   /* comment */
+.code-block .n{color:#818CF8}   /* name/var */
+.code-block .d{color:#F59E0B}   /* decorator */
+.prompt-box{background:rgba(99,102,241,0.07);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:14px 16px;font-size:13px;color:#94A3B8;line-height:1.65;font-style:italic;position:relative}
+.prompt-box::before{content:'Claude Code Prompt';position:absolute;top:-9px;left:12px;background:#0B0F1A;padding:0 6px;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6366F1;font-style:normal;font-family:'DM Sans',sans-serif}
+.copy-btn{position:absolute;top:10px;right:10px;background:#1A2236;border:1px solid #2A3347;border-radius:5px;padding:4px 8px;font-size:10px;color:#64748B;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;transition:all 150ms}
+.copy-btn:hover{color:#F1F5F9;border-color:#3B4F6E}
+.module-card{background:#111827;border:1px solid #2A3347;border-radius:12px;padding:28px;margin-bottom:20px;animation:fadeUp 400ms ease both}
+.module-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.module-icon{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4B5C70;font-family:'DM Sans',sans-serif;margin-bottom:10px;margin-top:18px}
+.dep-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.dep{background:#0B0F1A;border:1px solid #1E2A3A;border-radius:5px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8}
+.dep.primary{border-color:rgba(0,194,255,0.25);color:#22D3EE}
+.check-list{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#94A3B8;line-height:1.5}
+.check-item i{flex-shrink:0;margin-top:1px}
+.rubric-bar{background:#0B0F1A;border-radius:3px;height:8px;overflow:hidden;flex:1}
+.rubric-fill{height:100%;border-radius:3px;transition:width 800ms ease}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div style="margin-bottom:40px;animation:fadeUp 300ms ease">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="terminal" style="width:18px;height:18px;color:#00C2FF"></i>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#F1F5F9;letter-spacing:-0.02em">Claude Code Implementation Handoff</div>
+        <div style="font-size:13px;color:#64748B;font-family:'DM Sans',sans-serif">Skill-Vault Orchestrator — 4-module build strategy</div>
+      </div>
+    </div>
+
+    <!-- Module pipeline diagram -->
+    <div style="display:flex;align-items:center;gap:0;background:#111827;border:1px solid #2A3347;border-radius:10px;padding:14px 20px;overflow-x:auto">
+      <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4B5C70;font-family:'DM Sans',sans-serif;margin-right:16px;flex-shrink:0">Build Order</div>
+      ${[
+        {id:'A',label:'Schema',color:'#00C2FF',icon:'database'},
+        {id:'B',label:'Architect',color:'#6366F1',icon:'cpu'},
+        {id:'C',label:'Auditor',color:'#10B981',icon:'search'},
+        {id:'D',label:'Vault',color:'#F59E0B',icon:'lock'},
+      ].map((m,i) => `
+        <div style="display:flex;align-items:center;gap:0;flex-shrink:0">
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(${m.color==='#00C2FF'?'0,194,255':m.color==='#6366F1'?'99,102,241':m.color==='#10B981'?'16,185,129':'245,158,11'},0.1);border:1px solid rgba(${m.color==='#00C2FF'?'0,194,255':m.color==='#6366F1'?'99,102,241':m.color==='#10B981'?'16,185,129':'245,158,11'},0.25);border-radius:7px;padding:7px 14px">
+            <i data-lucide="${m.icon}" style="width:13px;height:13px;color:${m.color}"></i>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:${m.color}">Module ${m.id}</span>
+            <span style="font-size:11px;color:#94A3B8;font-family:'DM Sans',sans-serif">${m.label}</span>
+          </div>
+          ${i<3?`<svg width="32" height="12" viewBox="0 0 32 12"><line x1="2" y1="6" x2="24" y2="6" stroke="#2A3347" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M22 3 L28 6 L22 9" stroke="#2A3347" stroke-width="1.5" fill="none"/></svg>`:''}
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- MODULE A -->
+  <div class="module-card" style="animation-delay:0ms;border-color:#1E2A3A">
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.25)">
+        <i data-lucide="database" style="width:22px;height:22px;color:#00C2FF"></i>
+      </div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#00C2FF">Module A</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#F1F5F9">— The Schema</span>
+          <span class="tag" style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.25);color:#00C2FF">Build First</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.6">MongoDB motor/pymongo integration with the nested document structure. Everything else depends on this schema being correct.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Dependencies</div>
+    <div class="dep-grid">
+      <span class="dep primary">motor</span>
+      <span class="dep primary">pymongo</span>
+      <span class="dep primary">pydantic</span>
+      <span class="dep">python-dotenv</span>
+      <span class="dep">MongoDB Atlas (free tier)</span>
+    </div>
+
+    <div class="section-label">MongoDB Schema</div>
+    <div class="code-block">
+<button class="copy-btn" onclick="copyCode(this)"><i data-lucide="copy" style="width:10px;height:10px"></i>Copy</button>
+<span class="c"># models.py — Pydantic models matching MongoDB document structure</span>
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field
+<span class="k">from</span> datetime <span class="k">import</span> datetime
+<span class="k">from</span> typing <span class="k">import</span> List, Optional
+<span class="k">from</span> enum <span class="k">import</span> Enum
+
+<span class="k">class</span> <span class="n">TaskStatus</span>(str, Enum):
+    pending     = <span class="s">"Pending"</span>
+    in_progress = <span class="s">"In Progress"</span>
+    auditing    = <span class="s">"Auditing"</span>
+    verified    = <span class="s">"Verified"</span>
+
+<span class="k">class</span> <span class="n">ShortTermTask</span>(BaseModel):
+    taskId:           str
+    title:            str
+    description:      str
+    status:           TaskStatus = TaskStatus.pending
+    deadline:         datetime
+    proofUrl:         Optional[str] = None
+    verificationHash: Optional[str] = None
+    verifiedAt:       Optional[datetime] = None
+
+<span class="k">class</span> <span class="n">LongTermGoal</span>(BaseModel):
+    goalId:         str
+    title:          str
+    createdAt:      datetime = Field(default_factory=datetime.utcnow)
+    shortTermTasks: List[ShortTermTask] = []
+
+<span class="k">class</span> <span class="n">User</span>(BaseModel):
+    userId:        str
+    name:          str
+    email:         str
+    longTermGoals: List[LongTermGoal] = []</div>
+
+    <div class="section-label">Claude Code Prompt</div>
+    <div class="prompt-box">
+      "Using the Pydantic models above, build a FastAPI app with motor (async MongoDB driver) connected to MongoDB Atlas. Create these endpoints: <strong>POST /users</strong> (create user), <strong>GET /users/{user_id}/goals</strong> (get all goals with nested tasks), <strong>POST /users/{user_id}/goals</strong> (add a new LongTermGoal). Use environment variables for the MongoDB connection string. Include a health check endpoint at GET /health that verifies DB connectivity. Enforce strict Pydantic validation on all inputs."
+    </div>
+
+    <div class="section-label">Grading Relevance</div>
+    <div class="check-list">
+      <div class="check-item"><i data-lucide="check-circle" style="width:13px;height:13px;color:#10B981"></i><span><strong style="color:#F1F5F9">Database Efficiency (20%)</strong> — nested documents, not relational. ShortTermTasks live inside LongTermGoals, not in separate collections.</span></div>
+      <div class="check-item"><i data-lucide="alert-circle" style="width:13px;height:13px;color:#F59E0B"></i><span>Common mistake: putting tasks in a flat collection with foreign keys — this loses MongoDB's NoSQL advantage.</span></div>
+    </div>
+  </div>
+
+  <!-- MODULE B -->
+  <div class="module-card" style="animation-delay:80ms;border-color:#1E2A3A">
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25)">
+        <i data-lucide="cpu" style="width:22px;height:22px;color:#6366F1"></i>
+      </div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#6366F1">Module B</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#F1F5F9">— The Architect</span>
+          <span class="tag" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);color:#818CF8">Depends on A</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.6">FastAPI endpoint that sends a career goal to the LLM and enforces Strict JSON Mode — with retry logic for hallucinated responses.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Dependencies</div>
+    <div class="dep-grid">
+      <span class="dep primary">openai</span>
+      <span class="dep primary">fastapi</span>
+      <span class="dep primary">pydantic</span>
+      <span class="dep">tenacity (retry)</span>
+      <span class="dep">python-jose (JWT auth)</span>
+      <span class="dep">uvicorn</span>
+    </div>
+
+    <div class="section-label">Core Endpoint Scaffold</div>
+    <div class="code-block">
+<button class="copy-btn" onclick="copyCode(this)"><i data-lucide="copy" style="width:10px;height:10px"></i>Copy</button>
+<span class="c"># architect.py — LLM goal-to-tasks pipeline</span>
+<span class="k">import</span> json
+<span class="k">from</span> tenacity <span class="k">import</span> retry, stop_after_attempt, wait_exponential
+<span class="k">from</span> openai <span class="k">import</span> AsyncOpenAI
+
+SYSTEM_PROMPT = <span class="s">"""You are a career roadmap architect.
+Given a long-term career goal, return a JSON array of 6-8 tasks.
+Each task: {title, description, deadline (ISO), status: "Pending"}
+Return ONLY valid JSON. No markdown, no explanation."""</span>
+
+<span class="d">@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=1, max=4))</span>
+<span class="k">async def</span> <span class="n">generate_tasks</span>(goal: str) -> list:
+    client = AsyncOpenAI()
+    response = <span class="k">await</span> client.chat.completions.create(
+        model=<span class="s">"gpt-4o-mini"</span>,
+        response_format={<span class="s">"type"</span>: <span class="s">"json_object"</span>},  <span class="c"># Strict JSON Mode</span>
+        messages=[
+            {<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: SYSTEM_PROMPT},
+            {<span class="s">"role"</span>: <span class="s">"user"</span>,   <span class="s">"content"</span>: f<span class="s">"Goal: {goal}"</span>}
+        ]
+    )
+    raw = response.choices[0].message.content
+    parsed = json.loads(raw)          <span class="c"># Raises if hallucinated</span>
+    tasks = parsed.get(<span class="s">"tasks"</span>, parsed)  <span class="c"># Handle {tasks:[]} or []</span>
+    <span class="k">if not</span> isinstance(tasks, list):
+        <span class="k">raise</span> ValueError(<span class="s">"LLM did not return a list"</span>)
+    <span class="k">return</span> tasks</div>
+
+    <div class="section-label">Claude Code Prompt</div>
+    <div class="prompt-box">
+      "Using the scaffold above, build a <strong>POST /users/{user_id}/goals/generate</strong> FastAPI endpoint. It accepts <code>{"goal": "string"}</code> in the request body. Call generate_tasks() with the goal, convert each returned task dict into a ShortTermTask Pydantic model (auto-generate taskId with uuid4), wrap in a LongTermGoal, and push it into the user's MongoDB document using $push on the longTermGoals array. Return the newly created goal document. Handle JSONDecodeError and ValueError from the LLM with a 422 response."
+    </div>
+
+    <div class="section-label">Grading Relevance</div>
+    <div class="check-list">
+      <div class="check-item"><i data-lucide="check-circle" style="width:13px;height:13px;color:#10B981"></i><span><strong style="color:#F1F5F9">Prompt Engineering Robustness (20%)</strong> — retry logic via tenacity + strict JSON mode = full marks here.</span></div>
+      <div class="check-item"><i data-lucide="alert-circle" style="width:13px;height:13px;color:#F59E0B"></i><span>Don't forget to test with adversarial goals that might cause the LLM to return prose instead of JSON.</span></div>
+    </div>
+  </div>
+
+  <!-- MODULE C -->
+  <div class="module-card" style="animation-delay:160ms;border-color:#1E2A3A">
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25)">
+        <i data-lucide="search" style="width:22px;height:22px;color:#10B981"></i>
+      </div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#10B981">Module C</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#F1F5F9">— The Auditor</span>
+          <span class="tag" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#10B981">Depends on A + B</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.6">Scrapes the submitted proof URL with BeautifulSoup4, runs SpaCy NER to extract Name/Title/Date, then compares against task requirements. Worth 30% of the grade.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Dependencies</div>
+    <div class="dep-grid">
+      <span class="dep primary">beautifulsoup4</span>
+      <span class="dep primary">spacy</span>
+      <span class="dep primary">httpx (async)</span>
+      <span class="dep">en_core_web_sm (SpaCy model)</span>
+      <span class="dep">apscheduler</span>
+      <span class="dep">lxml</span>
+    </div>
+
+    <div class="section-label">NLP Verification Pipeline</div>
+    <div class="code-block">
+<button class="copy-btn" onclick="copyCode(this)"><i data-lucide="copy" style="width:10px;height:10px"></i>Copy</button>
+<span class="c"># auditor.py — scrape + NER + comparison pipeline</span>
+<span class="k">import</span> httpx, spacy
+<span class="k">from</span> bs4 <span class="k">import</span> BeautifulSoup
+
+nlp = spacy.load(<span class="s">"en_core_web_sm"</span>)
+
+<span class="k">async def</span> <span class="n">scrape_url</span>(url: str) -> str:
+    <span class="k">async with</span> httpx.AsyncClient(timeout=10) <span class="k">as</span> client:
+        r = <span class="k">await</span> client.get(url, follow_redirects=<span class="k">True</span>)
+    soup = BeautifulSoup(r.text, <span class="s">"lxml"</span>)
+    <span class="k">for</span> tag <span class="k">in</span> soup([<span class="s">"script"</span>, <span class="s">"style"</span>, <span class="s">"nav"</span>]):
+        tag.decompose()
+    <span class="k">return</span> soup.get_text(separator=<span class="s">" "</span>, strip=<span class="k">True</span>)[:4000]
+
+<span class="k">def</span> <span class="n">extract_entities</span>(text: str) -> dict:
+    doc = nlp(text)
+    entities = {<span class="s">"PERSON"</span>: [], <span class="s">"ORG"</span>: [], <span class="s">"DATE"</span>: []}
+    <span class="k">for</span> ent <span class="k">in</span> doc.ents:
+        <span class="k">if</span> ent.label_ <span class="k">in</span> entities:
+            entities[ent.label_].append(ent.text)
+    <span class="k">return</span> {
+        <span class="s">"studentName"</span>:    entities[<span class="s">"PERSON"</span>][0]  <span class="k">if</span> entities[<span class="s">"PERSON"</span>] <span class="k">else None</span>,
+        <span class="s">"taskTitle"</span>:      entities[<span class="s">"ORG"</span>][0]     <span class="k">if</span> entities[<span class="s">"ORG"</span>]    <span class="k">else None</span>,
+        <span class="s">"completionDate"</span>: entities[<span class="s">"DATE"</span>][0]    <span class="k">if</span> entities[<span class="s">"DATE"</span>]   <span class="k">else None</span>,
+    }
+
+<span class="k">def</span> <span class="n">audit_proof</span>(entities: dict, task_title: str, student_name: str) -> bool:
+    name_match  = student_name.lower() <span class="k">in</span> (entities[<span class="s">"studentName"</span>] <span class="k">or</span> <span class="s">""</span>).lower()
+    title_match = <span class="k">any</span>(w <span class="k">in</span> (entities[<span class="s">"taskTitle"</span>] <span class="k">or</span> <span class="s">""</span>).lower()
+                     <span class="k">for</span> w <span class="k">in</span> task_title.lower().split())
+    <span class="k">return</span> name_match <span class="k">and</span> title_match</div>
+
+    <div class="section-label">Claude Code Prompt</div>
+    <div class="prompt-box">
+      "Using the auditor.py scaffold above, build a <strong>POST /users/{user_id}/goals/{goal_id}/tasks/{task_id}/submit-proof</strong> endpoint. It accepts <code>{"proofUrl": "string"}</code>. Steps: (1) set task status to 'Auditing' and save; (2) call scrape_url() + extract_entities(); (3) call audit_proof() comparing against the task title and the user's name from MongoDB; (4) if True — call Module D's generate_hash() and update the task to Verified with the hash; if False — set status back to In Progress and return a 422 with reason. Also wire up APScheduler to scan for tasks with deadline within 48h and log a 'DEADLINE_APPROACHING' warning."
+    </div>
+
+    <div class="section-label">Grading Relevance</div>
+    <div class="check-list">
+      <div class="check-item"><i data-lucide="check-circle" style="width:13px;height:13px;color:#10B981"></i><span><strong style="color:#F1F5F9">Scraping/NLP Accuracy (30%)</strong> — highest-weighted criterion. Test with: correct cert, wrong student's cert, irrelevant URL, GitHub with no name.</span></div>
+      <div class="check-item"><i data-lucide="alert-circle" style="width:13px;height:13px;color:#F59E0B"></i><span>SpaCy <code>en_core_web_sm</code> misses many names — consider falling back to an LLM prompt if NER confidence is low.</span></div>
+    </div>
+  </div>
+
+  <!-- MODULE D -->
+  <div class="module-card" style="animation-delay:240ms;border-color:#1E2A3A">
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25)">
+        <i data-lucide="lock" style="width:22px;height:22px;color:#F59E0B"></i>
+      </div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#F59E0B">Module D</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#F1F5F9">— The Vault</span>
+          <span class="tag" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#F59E0B">Final Module</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.6">Cryptographic SHA-256 hashing of verified task data — plus the /verify-integrity endpoint that detects manual MongoDB tampering.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Dependencies</div>
+    <div class="dep-grid">
+      <span class="dep primary">hashlib (stdlib)</span>
+      <span class="dep primary">fastapi</span>
+      <span class="dep">motor (for DB scan)</span>
+    </div>
+
+    <div class="section-label">Hash Generation + Validation</div>
+    <div class="code-block">
+<button class="copy-btn" onclick="copyCode(this)"><i data-lucide="copy" style="width:10px;height:10px"></i>Copy</button>
+<span class="c"># vault.py — SHA-256 tamper-evidence system</span>
+<span class="k">import</span> hashlib
+<span class="k">from</span> datetime <span class="k">import</span> datetime
+
+<span class="k">def</span> <span class="n">generate_hash</span>(proof_url: str, task_title: str, timestamp: datetime) -> str:
+    <span class="s">"""Deterministic: same inputs always produce same hash."""</span>
+    payload = f<span class="s">"{proof_url}|{task_title}|{timestamp.isoformat()}"</span>
+    <span class="k">return</span> <span class="s">"sha256:"</span> + hashlib.sha256(payload.encode()).hexdigest()
+
+<span class="k">def</span> <span class="n">verify_hash</span>(proof_url: str, task_title: str,
+               timestamp: datetime, stored_hash: str) -> bool:
+    <span class="s">"""Recalculate and compare — detects any DB tampering."""</span>
+    recalculated = generate_hash(proof_url, task_title, timestamp)
+    <span class="k">return</span> recalculated == stored_hash
+
+<span class="c"># FastAPI endpoint — scans ALL verified tasks in MongoDB</span>
+<span class="d">@app.get("/verify-integrity")</span>
+<span class="k">async def</span> <span class="n">verify_all_integrity</span>(db=Depends(get_db)):
+    results = []
+    <span class="k">async for</span> user <span class="k">in</span> db.users.find():
+        <span class="k">for</span> goal <span class="k">in</span> user.get(<span class="s">"longTermGoals"</span>, []):
+            <span class="k">for</span> task <span class="k">in</span> goal.get(<span class="s">"shortTermTasks"</span>, []):
+                <span class="k">if</span> task[<span class="s">"status"</span>] == <span class="s">"Verified"</span>:
+                    ok = verify_hash(
+                        task[<span class="s">"proofUrl"</span>], task[<span class="s">"title"</span>],
+                        task[<span class="s">"verifiedAt"</span>], task[<span class="s">"verificationHash"</span>]
+                    )
+                    results.append({
+                        <span class="s">"taskId"</span>: task[<span class="s">"taskId"</span>],
+                        <span class="s">"student"</span>: user[<span class="s">"name"</span>],
+                        <span class="s">"status"</span>: <span class="s">"ok"</span> <span class="k">if</span> ok <span class="k">else</span> <span class="s">"tampered"</span>
+                    })
+    <span class="k">return</span> {<span class="s">"scanned"</span>: len(results), <span class="s">"results"</span>: results}</div>
+
+    <div class="section-label">Claude Code Prompt</div>
+    <div class="prompt-box">
+      "Integrate vault.py into the full project. When Module C's audit_proof() returns True: call generate_hash(proofUrl, task.title, datetime.utcnow()), store the result in task.verificationHash and task.verifiedAt, update task.status to 'Verified' in MongoDB using $set with arrayFilters. Then build the <strong>GET /verify-integrity</strong> endpoint that scans every Verified task across all users, calls verify_hash() for each, and returns a summary of ok vs tampered records. Demo to your grader by manually editing a hash in MongoDB Atlas UI — the endpoint should flag it as tampered."
+    </div>
+
+    <div class="section-label">Grading Relevance</div>
+    <div class="check-list">
+      <div class="check-item"><i data-lucide="check-circle" style="width:13px;height:13px;color:#10B981"></i><span><strong style="color:#F1F5F9">Tamper-Evidence (10%)</strong> — the demo is key: open MongoDB Atlas, manually change a hash, then hit /verify-integrity and show the mismatch flag.</span></div>
+      <div class="check-item"><i data-lucide="alert-circle" style="width:13px;height:13px;color:#F59E0B"></i><span>Hash must be deterministic — use <code>isoformat()</code> not <code>str()</code> on timestamps, or the recalculation will differ.</span></div>
+    </div>
+  </div>
+
+  <!-- Grading summary -->
+  <div style="background:#111827;border:1px solid #2A3347;border-radius:12px;padding:24px;animation:fadeUp 400ms ease both;animation-delay:320ms">
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:#F1F5F9;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+      <i data-lucide="bar-chart-2" style="width:16px;height:16px;color:#00C2FF"></i>
+      Grading Rubric — Points per Module
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${[
+        {label:'Scraping/NLP Accuracy',       module:'C', pct:30, color:'#10B981'},
+        {label:'Prompt Engineering Robustness',module:'B', pct:20, color:'#6366F1'},
+        {label:'Database Efficiency',          module:'A', pct:20, color:'#00C2FF'},
+        {label:'UI/UX Flow',                   module:'—', pct:20, color:'#F59E0B'},
+        {label:'Tamper-Evidence',              module:'D', pct:10, color:'#F43F5E'},
+      ].map(r=>`
+        <div style="display:grid;grid-template-columns:220px 30px 1fr 40px;align-items:center;gap:12px">
+          <span style="font-size:13px;color:#94A3B8;font-family:'DM Sans',sans-serif">${r.label}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:${r.color};text-align:center">${r.module}</span>
+          <div class="rubric-bar"><div class="rubric-fill" style="width:${r.pct*3.33}%;background:${r.color}"></div></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#F1F5F9;text-align:right">${r.pct}%</span>
+        </div>`).join('')}
+    </div>
+  </div>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+function copyCode(btn) {
+  const block = btn.parentElement;
+  const text = block.innerText.replace('Copy','').trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.innerHTML = '<i data-lucide="check" style="width:10px;height:10px"></i>Copied';
+    btn.style.color = '#10B981';
+    lucide.createIcons();
+    setTimeout(()=>{
+      btn.innerHTML = '<i data-lucide="copy" style="width:10px;height:10px"></i>Copy';
+      btn.style.color = '';
+      lucide.createIcons();
+    }, 2000);
+  });
+}
+
+// Animate rubric bars on load
+setTimeout(()=>{
+  document.querySelectorAll('.rubric-fill').forEach(el=>{
+    const w = el.style.width;
+    el.style.width = '0';
+    setTimeout(()=>{ el.style.width = w; }, 100);
+  });
+}, 400);
+</script>
+</body>
+</html>

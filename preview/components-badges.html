@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 9999px; border: 1px solid; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.badge-verified  { background: var(--status-verified-bg); border-color: var(--status-verified-border); color: var(--status-verified); }
+.badge-progress  { background: var(--status-inprogress-bg); border-color: var(--status-inprogress-border); color: var(--status-inprogress); }
+.badge-pending   { background: var(--status-pending-bg); border-color: var(--status-pending-border); color: var(--status-pending); }
+.badge-auditing  { background: var(--status-auditing-bg); border-color: var(--status-auditing-border); color: var(--status-auditing); }
+.badge-deadline  { background: var(--status-deadline-bg); border-color: var(--status-deadline-border); color: var(--status-deadline); }
+.badge-overdue   { background: var(--status-overdue-bg); border-color: var(--status-overdue-border); color: var(--status-overdue); }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+.pulse { animation: pulse 1.2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="label">Task Status Badges</div>
+<div class="row">
+  <div class="badge badge-verified"><div class="dot" style="background:var(--status-verified)"></div>Verified</div>
+  <div class="badge badge-progress"><div class="dot" style="background:var(--status-inprogress)"></div>In Progress</div>
+  <div class="badge badge-pending"><div class="dot" style="background:var(--status-pending)"></div>Pending</div>
+  <div class="badge badge-auditing"><div class="dot pulse" style="background:var(--status-auditing)"></div>Auditing</div>
+  <div class="badge badge-deadline"><div class="dot" style="background:var(--status-deadline)"></div>Due in 2d</div>
+  <div class="badge badge-overdue"><div class="dot" style="background:var(--status-overdue)"></div>Overdue</div>
+</div>
+<div class="label">Integrity</div>
+<div class="row">
+  <div class="badge" style="background:rgba(0,194,255,0.06);border-color:rgba(0,194,255,0.2);color:var(--cyan-400);font-family:var(--font-mono);font-size:10px;letter-spacing:0;text-transform:none">
+    <i data-lucide="lock" style="width:11px;height:11px"></i>
+    sha256:a3f8d2c1…
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

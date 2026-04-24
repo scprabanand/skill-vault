@@ -1,0 +1,36 @@
+# requirements.txt
+# Python dependencies for Skill-Vault Orchestrator backend
+
+# Core framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# MongoDB async driver
+motor==3.3.2
+pymongo==4.6.1
+
+# Data validation
+pydantic==2.5.3
+pydantic[email]==2.5.3
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Logging (built-in, but including for clarity)
+# logging - stdlib
+
+# LLM integration (Module B)
+openai==1.10.0
+tenacity==8.2.3
+
+# Web scraping + NLP (Module C)
+httpx==0.26.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+spacy==3.7.2
+
+# Background scheduling
+apscheduler==3.10.4
+
+# Optional: for production deployment
+gunicorn==21.2.0

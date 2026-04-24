@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+body { background: var(--bg-base); padding: 20px; font-family: var(--font-body); display: flex; gap: 14px; flex-wrap: wrap; }
+.task-card { background: var(--bg-elevated); border: 1px solid var(--border-default); border-radius: 8px; padding: 16px; width: 240px; }
+.task-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.task-id { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; border: 1px solid; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.task-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--fg-primary); margin-bottom: 6px; line-height: 1.3; }
+.task-desc { font-size: 12px; color: var(--fg-secondary); line-height: 1.5; margin-bottom: 12px; }
+.task-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--fg-muted); margin-bottom: 12px; }
+.task-actions { display: flex; gap: 8px; }
+.btn { font-family: var(--font-body); font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 5px; border: 1px solid; cursor: pointer; }
+.btn-primary { background: var(--cyan-500); color: #0B0F1A; border-color: var(--cyan-500); }
+.btn-outline { background: transparent; color: var(--fg-secondary); border-color: var(--border-default); }
+.hash-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 6px; }
+.hash-text { font-family: var(--font-mono); font-size: 10px; color: var(--cyan-400); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.pulse { animation: pulse 1.2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<!-- Pending -->
+<div class="task-card">
+  <div class="task-top">
+    <span class="task-id">TASK-0003</span>
+    <span class="badge" style="background:var(--status-pending-bg);border-color:var(--status-pending-border);color:var(--status-pending)">Pending</span>
+  </div>
+  <div class="task-title">Smart Contract Audit</div>
+  <div class="task-desc">Study reentrancy and overflow vulnerabilities in Solidity.</div>
+  <div class="task-meta"><i data-lucide="clock" style="width:12px;height:12px"></i> Due Apr 28</div>
+  <div class="task-actions">
+    <button class="btn btn-primary">Start Task</button>
+    <button class="btn btn-outline">Details</button>
+  </div>
+</div>
+<!-- In Progress -->
+<div class="task-card" style="border-color:var(--status-inprogress-border)">
+  <div class="task-top">
+    <span class="task-id">TASK-0004</span>
+    <span class="badge" style="background:var(--status-inprogress-bg);border-color:var(--status-inprogress-border);color:var(--status-inprogress)">In Progress</span>
+  </div>
+  <div class="task-title">DeFi Protocol Analysis</div>
+  <div class="task-desc">Analyze 3 live DeFi protocols for common attack vectors.</div>
+  <div class="task-meta"><i data-lucide="alert-triangle" style="width:12px;height:12px;color:var(--amber-500)"></i> <span style="color:var(--amber-500)">Due in 2 days</span></div>
+  <div class="task-actions">
+    <button class="btn btn-outline" style="border-color:var(--cyan-500);color:var(--cyan-500)">Submit Proof</button>
+  </div>
+</div>
+<!-- Auditing -->
+<div class="task-card" style="border-color:var(--status-auditing-border)">
+  <div class="task-top">
+    <span class="task-id">TASK-0002</span>
+    <span class="badge pulse" style="background:var(--status-auditing-bg);border-color:var(--status-auditing-border);color:var(--status-auditing)">Auditing</span>
+  </div>
+  <div class="task-title">Web3.js Integration</div>
+  <div class="task-desc">Build a frontend that reads contract state via Web3.js.</div>
+  <div class="task-meta"><i data-lucide="cpu" style="width:12px;height:12px;color:var(--cyan-500)"></i> <span style="color:var(--cyan-400)">NLP engine reviewing…</span></div>
+</div>
+<!-- Verified -->
+<div class="task-card" style="border-color:var(--status-verified-border)">
+  <div class="task-top">
+    <span class="task-id">TASK-0001</span>
+    <span class="badge" style="background:var(--status-verified-bg);border-color:var(--status-verified-border);color:var(--status-verified)">Verified</span>
+  </div>
+  <div class="task-title">Ethereum Fundamentals</div>
+  <div class="task-desc">Learn EVM, gas mechanics, and account types.</div>
+  <div class="task-meta"><i data-lucide="check-circle" style="width:12px;height:12px;color:var(--emerald-500)"></i> <span style="color:var(--emerald-500)">Verified Apr 10, 2026</span></div>
+  <div class="hash-row">
+    <i data-lucide="lock" style="width:11px;height:11px;color:var(--cyan-500);flex-shrink:0"></i>
+    <span class="hash-text">sha256:a3f8d2c19e4b7065f1a2839d4c6e8f0b2a1d3e5c7</span>
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

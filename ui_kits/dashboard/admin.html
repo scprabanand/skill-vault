@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skill-Vault Orchestrator — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body,#root{height:100%}
+  body{background:#0B0F1A;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#2A3347;border-radius:3px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  textarea,input{outline:none;font-family:'DM Sans',sans-serif}
+  textarea:focus,input:focus{border-color:#00C2FF!important;box-shadow:0 0 0 2px rgba(0,194,255,0.15)!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+// ── Seed data ──────────────────────────────────────────────────────────────────
+const AUDIT_LOG = [
+  {id:'AUD-001',student:'Arjun Mehta',   task:'Ethereum Fundamentals',    url:'https://coursera.org/cert/eth-001',  status:'Pass',  confidence:96, name:'Arjun Mehta',   title:'Ethereum & Solidity Complete',  date:'Apr 10, 2026', rawText:'Certificate of Completion. This is to certify that Arjun Mehta has successfully completed Ethereum & Solidity Complete Developer Course on April 10, 2026 with distinction...'},
+  {id:'AUD-002',student:'Priya Nair',    task:'Web3.js Integration',      url:'https://github.com/priya/web3-app', status:'Pass',  confidence:88, name:'Priya Nair',    title:'Web3 DApp Integration',         date:'Apr 15, 2026', rawText:'Repository: web3-app. Owner: priya. Last commit: Apr 15 2026. Description: "Web3.js DApp that reads smart contract state in real-time"...'},
+  {id:'AUD-003',student:'Rahul Singh',   task:'Smart Contract Audit',     url:'https://medium.com/@rahul/audit',   status:'Fail',  confidence:31, name:'Unknown',       title:'Blockchain Intro Article',      date:null,           rawText:'This beginner-friendly article introduces blockchain concepts for new learners. No audit methodology covered...'},
+  {id:'AUD-004',student:'Fatima Al-Zahra',task:'DeFi Protocol Analysis', url:'https://coursera.org/cert/defi-02', status:'Pass',  confidence:92, name:'Fatima Al-Zahra',title:'DeFi Fundamentals Specialization',date:'Apr 18, 2026',rawText:'Certificate awarded to Fatima Al-Zahra for completing the DeFi Fundamentals Specialization on April 18, 2026...'},
+  {id:'AUD-005',student:'Chen Wei',      task:'CTF Challenge — Ethernaut',url:'https://ethernaut.openzeppelin.com',status:'Fail',  confidence:44, name:'Chen Wei',      title:'Ethernaut Progress Page',       date:null,           rawText:'OpenZeppelin Ethernaut. Wargame levels. Public leaderboard showing global progress. No personal completion data found for Chen Wei...'},
+  {id:'AUD-006',student:'Arjun Mehta',   task:'Smart Contract Audit',     url:'https://github.com/arjun/audit-report',status:'Pass',confidence:89,name:'Arjun Mehta', title:'Reentrancy Audit Report',       date:'Apr 20, 2026', rawText:'# Security Audit Report\nAuthor: Arjun Mehta\nDate: April 20, 2026\nScope: ERC-20 token contract with reentrancy analysis...'},
+];
+
+const INTEGRITY_DATA = [
+  {id:'TASK-0001',student:'Arjun Mehta',   task:'Ethereum Fundamentals',    hash:'sha256:a3f8d2c19e4b7065f1a2839d4c6e8f0b',status:'ok'},
+  {id:'TASK-0002',student:'Priya Nair',    task:'Web3.js Integration',      hash:'sha256:b7e1f3a82c9d4051e2b394c5d7f8a0c1',status:'ok'},
+  {id:'TASK-0003',student:'Fatima Al-Zahra',task:'DeFi Protocol Analysis',  hash:'sha256:c8f2g4b93d0e5162f3c405d6e8g9b1d2',status:'tampered'},
+  {id:'TASK-0004',student:'Arjun Mehta',   task:'Smart Contract Audit',     hash:'sha256:d9a3h5c04e1f6273g4d516e7f9h0c2e3',status:'ok'},
+  {id:'TASK-0005',student:'Priya Nair',    task:'Ethereum Fundamentals',    hash:'sha256:e0b4i6d15f2g7384h5e627f8g0i1d3f4',status:'ok'},
+];
+
+const GOALS_DATA = [
+  {goal:'Blockchain Security Researcher',  count:8,  color:'#00C2FF'},
+  {goal:'ML Engineer at FAANG',            count:14, color:'#6366F1'},
+  {goal:'Full-Stack Web3 Developer',       count:11, color:'#10B981'},
+  {goal:'Solo SaaS Founder',               count:6,  color:'#F59E0B'},
+  {goal:'AI/NLP Researcher',               count:9,  color:'#F43F5E'},
+];
+
+const PROMPTS = {
+  taskGen: `You are a career roadmap architect. Given a long-term career goal, generate a JSON array of 6-8 short-term, actionable tasks.
+
+Each task must have:
+- "title": concise task name (max 8 words)
+- "description": 1-sentence explanation
+- "deadline": ISO date string (within 30-60 days from today)
+- "status": always "Pending"
+
+Return ONLY valid JSON. No markdown, no explanation.
+
+Example goal: "Become a Blockchain Security Researcher"`,
+
+  verification: `You are an NLP verification engine. Given scraped web content, extract the following entities:
+- studentName: full name of the person completing the course/task
+- taskTitle: the course, project, or achievement title
+- completionDate: the date of completion (ISO format if possible)
+
+Then determine if this proof is relevant to the required task: "{TASK_TITLE}"
+
+Return JSON: { "studentName": "...", "taskTitle": "...", "completionDate": "...", "isRelevant": true/false, "confidence": 0-100 }
+
+Return ONLY valid JSON.`,
+};
+
+// ── Shared components ──────────────────────────────────────────────────────────
+const Badge = ({status}) => {
+  const map = {
+    Pass:     {bg:'rgba(16,185,129,0.12)', border:'rgba(16,185,129,0.3)', color:'#10B981'},
+    Fail:     {bg:'rgba(244,63,94,0.12)',  border:'rgba(244,63,94,0.3)',  color:'#F43F5E'},
+    ok:       {bg:'rgba(16,185,129,0.12)', border:'rgba(16,185,129,0.3)', color:'#10B981'},
+    tampered: {bg:'rgba(244,63,94,0.12)',  border:'rgba(244,63,94,0.3)',  color:'#F43F5E'},
+    scanning: {bg:'rgba(0,194,255,0.1)',   border:'rgba(0,194,255,0.3)',  color:'#00C2FF'},
+  };
+  const s = map[status] || map.ok;
+  return <span style={{display:'inline-flex',alignItems:'center',gap:4,padding:'2px 8px',borderRadius:9999,border:`1px solid ${s.border}`,background:s.bg,color:s.color,fontSize:10,fontWeight:700,letterSpacing:'0.06em',textTransform:'uppercase',fontFamily:"'DM Sans',sans-serif",whiteSpace:'nowrap'}}>{status}</span>;
+};
+
+const StatCard = ({icon, label, value, sub, color='#00C2FF'}) => (
+  <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:8,padding:'16px 18px',flex:1}}>
+    <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:10}}>
+      <div style={{width:32,height:32,borderRadius:7,background:`rgba(${color==='#00C2FF'?'0,194,255':color==='#10B981'?'16,185,129':color==='#6366F1'?'99,102,241':'245,158,11'},0.12)`,border:`1px solid rgba(${color==='#00C2FF'?'0,194,255':color==='#10B981'?'16,185,129':color==='#6366F1'?'99,102,241':'245,158,11'},0.25)`,display:'flex',alignItems:'center',justifyContent:'center'}}>
+        <i data-lucide={icon} style={{width:15,height:15,color}}></i>
+      </div>
+      <span style={{fontSize:11,fontWeight:600,letterSpacing:'0.08em',textTransform:'uppercase',color:'#4B5C70',fontFamily:"'DM Sans',sans-serif"}}>{label}</span>
+    </div>
+    <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:28,fontWeight:700,color:'#F1F5F9',lineHeight:1}}>{value}</div>
+    {sub && <div style={{fontSize:12,color:'#64748B',marginTop:4,fontFamily:"'DM Sans',sans-serif"}}>{sub}</div>}
+  </div>
+);
+
+// ── Admin Sidebar ──────────────────────────────────────────────────────────────
+const AdminSidebar = ({view, onNav}) => {
+  const items = [
+    {id:'analytics', icon:'bar-chart-2',  label:'Analytics'},
+    {id:'audit',     icon:'file-search',  label:'Audit Log'},
+    {id:'integrity', icon:'shield',       label:'Integrity Monitor'},
+    {id:'prompts',   icon:'terminal',     label:'Prompt Lab'},
+  ];
+  return (
+    <aside style={{width:220,minWidth:220,height:'100vh',background:'#111827',borderRight:'1px solid #1E2A3A',display:'flex',flexDirection:'column',padding:'20px 12px',position:'fixed',left:0,top:0,zIndex:10}}>
+      <div style={{display:'flex',alignItems:'center',gap:10,padding:'4px 8px 20px',borderBottom:'1px solid #1E2A3A',marginBottom:12}}>
+        <div style={{width:32,height:32,background:'rgba(245,158,11,0.1)',borderRadius:7,border:'1px solid rgba(245,158,11,0.25)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <i data-lucide="shield" style={{width:16,height:16,color:'#F59E0B'}}></i>
+        </div>
+        <div>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontWeight:700,fontSize:14,color:'#F1F5F9',lineHeight:1.2}}>Skill-Vault</div>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontWeight:400,fontSize:11,color:'#F59E0B'}}>Admin Panel</div>
+        </div>
+      </div>
+      <div style={{fontSize:9,fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'#4B5C70',padding:'0 12px',marginBottom:8,fontFamily:"'DM Sans',sans-serif"}}>Faculty Controls</div>
+      <nav style={{flex:1}}>
+        {items.map(item => (
+          <button key={item.id} onClick={()=>onNav(item.id)} style={{display:'flex',alignItems:'center',gap:10,width:'100%',padding:'9px 12px',borderRadius:6,background:view===item.id?'rgba(245,158,11,0.1)':'none',border:view===item.id?'1px solid rgba(245,158,11,0.2)':'1px solid transparent',cursor:'pointer',fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:500,color:view===item.id?'#F59E0B':'#64748B',textAlign:'left',marginBottom:2,transition:'all 150ms ease'}}>
+            <i data-lucide={item.icon} style={{width:16,height:16,flexShrink:0}}></i>
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      <div style={{padding:'10px 8px 0',borderTop:'1px solid #1E2A3A',display:'flex',alignItems:'center',gap:10}}>
+        <div style={{width:30,height:30,borderRadius:'50%',background:'rgba(245,158,11,0.15)',border:'1px solid rgba(245,158,11,0.3)',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:"'Space Grotesk',sans-serif",fontWeight:700,fontSize:13,color:'#F59E0B'}}>F</div>
+        <div>
+          <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,color:'#F1F5F9'}}>Faculty</div>
+          <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:'#4B5C70'}}>Orchestrator</div>
+        </div>
+      </div>
+    </aside>
+  );
+};
+
+// ── Analytics ─────────────────────────────────────────────────────────────────
+const Analytics = () => {
+  const maxCount = Math.max(...GOALS_DATA.map(g=>g.count));
+  return (
+    <div style={{padding:'28px 32px',animation:'fadeIn 200ms ease'}}>
+      <div style={{marginBottom:24}}>
+        <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:22,fontWeight:600,color:'#F1F5F9',marginBottom:4}}>Global Progress Analytics</div>
+        <div style={{fontSize:13,color:'#64748B',fontFamily:"'DM Sans',sans-serif"}}>System-wide overview across all student accounts</div>
+      </div>
+      {/* Stat cards */}
+      <div style={{display:'flex',gap:14,marginBottom:28}}>
+        <StatCard icon="users"       label="Total Students"    value="48"  sub="Active this week"             color="#00C2FF"/>
+        <StatCard icon="check-circle" label="Tasks Verified"   value="134" sub="87 pending verification"      color="#10B981"/>
+        <StatCard icon="alert-triangle" label="Deadline Risk"  value="9"   sub="Tasks due within 48h"         color="#F59E0B"/>
+        <StatCard icon="shield-check"  label="Integrity OK"    value="97%" sub="1 tampered record flagged"    color="#6366F1"/>
+      </div>
+
+      <div style={{display:'grid',gridTemplateColumns:'1.4fr 1fr',gap:20}}>
+        {/* Popular goals bar chart */}
+        <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:10,padding:20}}>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:14,fontWeight:600,color:'#F1F5F9',marginBottom:16}}>Most Popular Long-Term Goals</div>
+          <div style={{display:'flex',flexDirection:'column',gap:12}}>
+            {GOALS_DATA.sort((a,b)=>b.count-a.count).map(g=>(
+              <div key={g.goal}>
+                <div style={{display:'flex',justifyContent:'space-between',marginBottom:5}}>
+                  <span style={{fontSize:12,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif",maxWidth:240,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{g.goal}</span>
+                  <span style={{fontSize:12,fontWeight:600,color:'#F1F5F9',fontFamily:"'JetBrains Mono',monospace"}}>{g.count}</span>
+                </div>
+                <div style={{background:'#0B0F1A',borderRadius:3,height:8,overflow:'hidden'}}>
+                  <div style={{height:'100%',borderRadius:3,background:g.color,width:`${(g.count/maxCount)*100}%`,transition:'width 600ms ease'}}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Deadline compliance */}
+        <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:10,padding:20}}>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:14,fontWeight:600,color:'#F1F5F9',marginBottom:16}}>Deadline Compliance</div>
+          {/* Donut-style visual */}
+          <div style={{display:'flex',justifyContent:'center',marginBottom:16}}>
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#1E2A3A" strokeWidth="14"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#10B981" strokeWidth="14" strokeDasharray={`${0.74*301.6} ${301.6}`} strokeLinecap="round" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#F59E0B" strokeWidth="14" strokeDasharray={`${0.14*301.6} ${301.6}`} strokeLinecap="round" transform={`rotate(${-90+0.74*360} 60 60)`}/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#F43F5E" strokeWidth="14" strokeDasharray={`${0.12*301.6} ${301.6}`} strokeLinecap="round" transform={`rotate(${-90+(0.74+0.14)*360} 60 60)`}/>
+              <text x="60" y="56" textAnchor="middle" fill="#F1F5F9" fontSize="18" fontWeight="700" fontFamily="Space Grotesk">74%</text>
+              <text x="60" y="70" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans">on track</text>
+            </svg>
+          </div>
+          {[{label:'On Track', pct:'74%', color:'#10B981'},{label:'At Risk (≤3d)', pct:'14%', color:'#F59E0B'},{label:'Overdue', pct:'12%', color:'#F43F5E'}].map(r=>(
+            <div key={r.label} style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
+              <div style={{display:'flex',alignItems:'center',gap:7}}>
+                <div style={{width:8,height:8,borderRadius:'50%',background:r.color,flexShrink:0}}></div>
+                <span style={{fontSize:12,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif"}}>{r.label}</span>
+              </div>
+              <span style={{fontSize:12,fontWeight:600,color:'#F1F5F9',fontFamily:"'JetBrains Mono',monospace"}}>{r.pct}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Audit Log ─────────────────────────────────────────────────────────────────
+const AuditLog = () => {
+  const [expanded, setExpanded] = React.useState(null);
+  const [filter, setFilter] = React.useState('All');
+
+  const filtered = filter === 'All' ? AUDIT_LOG : AUDIT_LOG.filter(r => r.status === filter);
+
+  return (
+    <div style={{padding:'28px 32px',animation:'fadeIn 200ms ease'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:24}}>
+        <div>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:22,fontWeight:600,color:'#F1F5F9',marginBottom:4}}>Verification Audit Log</div>
+          <div style={{fontSize:13,color:'#64748B',fontFamily:"'DM Sans',sans-serif"}}>NLP engine pass/fail decisions with extracted entity inspection</div>
+        </div>
+        <div style={{display:'flex',gap:6}}>
+          {['All','Pass','Fail'].map(f=>(
+            <button key={f} onClick={()=>setFilter(f)} style={{padding:'6px 14px',borderRadius:6,border:`1px solid ${filter===f?'rgba(0,194,255,0.4)':'#2A3347'}`,background:filter===f?'rgba(0,194,255,0.1)':'transparent',color:filter===f?'#00C2FF':'#64748B',fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,cursor:'pointer'}}>
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Table */}
+      <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:10,overflow:'hidden'}}>
+        {/* Header */}
+        <div style={{display:'grid',gridTemplateColumns:'80px 140px 1fr 180px 70px 80px 40px',gap:12,padding:'10px 16px',background:'#111827',borderBottom:'1px solid #2A3347'}}>
+          {['ID','Student','Task','URL','Conf.','Status',''].map(h=>(
+            <div key={h} style={{fontSize:10,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#4B5C70',fontFamily:"'DM Sans',sans-serif"}}>{h}</div>
+          ))}
+        </div>
+
+        {filtered.map((row,i)=>(
+          <div key={row.id} style={{borderBottom:i<filtered.length-1?'1px solid #1E2A3A':'none'}}>
+            <div style={{display:'grid',gridTemplateColumns:'80px 140px 1fr 180px 70px 80px 40px',gap:12,padding:'12px 16px',alignItems:'center',transition:'background 150ms ease',cursor:'default'}}
+              onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.02)'}
+              onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
+              <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:'#4B5C70'}}>{row.id}</span>
+              <span style={{fontSize:12,color:'#F1F5F9',fontFamily:"'DM Sans',sans-serif",fontWeight:500}}>{row.student}</span>
+              <span style={{fontSize:12,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif",overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{row.task}</span>
+              <a href="#" onClick={e=>e.preventDefault()} style={{fontSize:11,color:'#00C2FF',fontFamily:"'DM Sans',sans-serif",overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:4,textDecoration:'none'}}>
+                <i data-lucide="external-link" style={{width:11,height:11,flexShrink:0}}></i>
+                {row.url.replace('https://','').substring(0,28)}…
+              </a>
+              <div style={{display:'flex',alignItems:'center',gap:4}}>
+                <div style={{height:4,width:36,background:'#1E2A3A',borderRadius:2,overflow:'hidden'}}>
+                  <div style={{height:'100%',width:`${row.confidence}%`,background:row.confidence>70?'#10B981':row.confidence>50?'#F59E0B':'#F43F5E',borderRadius:2}}></div>
+                </div>
+                <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:'#94A3B8'}}>{row.confidence}%</span>
+              </div>
+              <Badge status={row.status}/>
+              <button onClick={()=>setExpanded(expanded===row.id?null:row.id)} style={{background:'none',border:'none',cursor:'pointer',color:'#4B5C70',display:'flex',alignItems:'center',justifyContent:'center',padding:4,borderRadius:4,transition:'color 150ms'}}>
+                <i data-lucide={expanded===row.id?'chevron-up':'chevron-down'} style={{width:15,height:15}}></i>
+              </button>
+            </div>
+
+            {/* Expanded detail */}
+            {expanded===row.id && (
+              <div style={{padding:'0 16px 16px',animation:'fadeIn 150ms ease'}}>
+                <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,background:'#111827',border:'1px solid #1E2A3A',borderRadius:8,padding:16}}>
+                  {/* Raw scraped text */}
+                  <div>
+                    <div style={{fontSize:9,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#4B5C70',marginBottom:8,fontFamily:"'DM Sans',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+                      <i data-lucide="code" style={{width:11,height:11}}></i> Raw Scraped Text
+                    </div>
+                    <div style={{background:'#0B0F1A',border:'1px solid #1E2A3A',borderRadius:6,padding:'10px 12px',fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:'#64748B',lineHeight:1.6,maxHeight:100,overflow:'auto'}}>
+                      {row.rawText}
+                    </div>
+                  </div>
+                  {/* Extracted entities */}
+                  <div>
+                    <div style={{fontSize:9,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#6366F1',marginBottom:8,fontFamily:"'DM Sans',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+                      <i data-lucide="cpu" style={{width:11,height:11}}></i> SpaCy NER — Extracted Entities
+                    </div>
+                    <div style={{display:'flex',flexDirection:'column',gap:6}}>
+                      {[{l:'studentName',v:row.name},{l:'taskTitle',v:row.title},{l:'completionDate',v:row.date||'—'}].map(e=>(
+                        <div key={e.l} style={{display:'flex',gap:10,alignItems:'baseline'}}>
+                          <span style={{fontSize:10,color:'#4B5C70',fontFamily:"'JetBrains Mono',monospace",minWidth:110}}>{e.l}</span>
+                          <span style={{fontSize:11,color:e.v&&e.v!=='—'?'#F1F5F9':'#F43F5E',fontFamily:"'DM Sans',sans-serif",fontWeight:e.v&&e.v!=='—'?500:400}}>
+                            {e.v||'Not found'}
+                          </span>
+                        </div>
+                      ))}
+                      <div style={{marginTop:4,paddingTop:8,borderTop:'1px solid #1E2A3A',display:'flex',alignItems:'center',gap:6,fontSize:11,color:row.status==='Pass'?'#10B981':'#F43F5E',fontFamily:"'DM Sans',sans-serif"}}>
+                        <i data-lucide={row.status==='Pass'?'check-circle':'x-circle'} style={{width:12,height:12}}></i>
+                        {row.status==='Pass'?`Entities match task — audit passed (${row.confidence}% confidence)`:`Entities insufficient — audit failed`}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ── Integrity Monitor ──────────────────────────────────────────────────────────
+const IntegrityMonitor = () => {
+  const [scanState, setScanState] = React.useState('idle'); // idle | scanning | done
+  const [progress, setProgress]   = React.useState(0);
+  const [results,  setResults]    = React.useState([]);
+
+  const handleScan = () => {
+    setScanState('scanning'); setProgress(0); setResults([]);
+    const total = INTEGRITY_DATA.length;
+    INTEGRITY_DATA.forEach((r,i) => {
+      setTimeout(()=>{
+        setProgress(Math.round(((i+1)/total)*100));
+        setResults(prev=>[...prev, r]);
+        if (i===total-1) setTimeout(()=>setScanState('done'),300);
+      }, (i+1)*400);
+    });
+  };
+
+  const tampered = results.filter(r=>r.status==='tampered');
+
+  return (
+    <div style={{padding:'28px 32px',animation:'fadeIn 200ms ease'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:24}}>
+        <div>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:22,fontWeight:600,color:'#F1F5F9',marginBottom:4}}>Integrity Monitor</div>
+          <div style={{fontSize:13,color:'#64748B',fontFamily:"'DM Sans',sans-serif"}}>Recalculate SHA-256 hashes to detect tampered MongoDB records</div>
+        </div>
+        <button
+          onClick={handleScan}
+          disabled={scanState==='scanning'}
+          style={{display:'flex',alignItems:'center',gap:8,background:scanState==='scanning'?'rgba(0,194,255,0.1)':'#00C2FF',color:scanState==='scanning'?'#00C2FF':'#0B0F1A',border:`1px solid ${scanState==='scanning'?'rgba(0,194,255,0.3)':'#00C2FF'}`,borderRadius:7,fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:700,padding:'10px 20px',cursor:scanState==='scanning'?'not-allowed':'pointer',transition:'all 150ms'}}>
+          {scanState==='scanning'
+            ? <><span style={{width:13,height:13,border:'2px solid rgba(0,194,255,0.3)',borderTopColor:'#00C2FF',borderRadius:'50%',display:'inline-block',animation:'spin 0.7s linear infinite'}}></span>Scanning…</>
+            : <><i data-lucide="shield" style={{width:15,height:15}}></i>Run Integrity Scan</>}
+        </button>
+      </div>
+
+      {/* Progress */}
+      {scanState !== 'idle' && (
+        <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:8,padding:16,marginBottom:20}}>
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}>
+            <span style={{fontSize:12,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif"}}>
+              {scanState==='scanning'?`Scanning MongoDB documents…`:`Scan complete — ${results.length} records checked`}
+            </span>
+            <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,color:'#00C2FF'}}>{progress}%</span>
+          </div>
+          <div style={{background:'#0B0F1A',borderRadius:99,height:6,overflow:'hidden'}}>
+            <div style={{height:'100%',borderRadius:99,background:scanState==='done'&&tampered.length?'#F43F5E':'#00C2FF',width:`${progress}%`,transition:'width 350ms ease'}}></div>
+          </div>
+          {scanState==='done' && (
+            <div style={{marginTop:10,display:'flex',alignItems:'center',gap:8,fontSize:12,fontFamily:"'DM Sans',sans-serif",color:tampered.length?'#F43F5E':'#10B981'}}>
+              <i data-lucide={tampered.length?'alert-triangle':'shield-check'} style={{width:14,height:14}}></i>
+              {tampered.length
+                ? `${tampered.length} tampered record${tampered.length>1?'s':''} detected — manual review required`
+                : 'All records verified — database integrity confirmed'}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Results table */}
+      {results.length > 0 && (
+        <div style={{background:'#1A2236',border:'1px solid #2A3347',borderRadius:10,overflow:'hidden'}}>
+          <div style={{display:'grid',gridTemplateColumns:'100px 160px 1fr 220px 80px',gap:12,padding:'10px 16px',background:'#111827',borderBottom:'1px solid #2A3347'}}>
+            {['Task ID','Student','Task','Hash (truncated)','Status'].map(h=>(
+              <div key={h} style={{fontSize:10,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#4B5C70',fontFamily:"'DM Sans',sans-serif"}}>{h}</div>
+            ))}
+          </div>
+          {results.map((row,i)=>(
+            <div key={row.id} style={{display:'grid',gridTemplateColumns:'100px 160px 1fr 220px 80px',gap:12,padding:'12px 16px',alignItems:'center',borderBottom:i<results.length-1?'1px solid #1E2A3A':'none',background:row.status==='tampered'?'rgba(244,63,94,0.04)':'transparent',animation:'fadeIn 200ms ease'}}>
+              <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:'#4B5C70'}}>{row.id}</span>
+              <span style={{fontSize:12,color:'#F1F5F9',fontFamily:"'DM Sans',sans-serif",fontWeight:500}}>{row.student}</span>
+              <span style={{fontSize:12,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif",overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{row.task}</span>
+              <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:row.status==='tampered'?'#F43F5E':'#22D3EE',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{row.hash}</span>
+              <Badge status={row.status==='ok'?'Pass':'Fail'}/>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {scanState==='idle' && (
+        <div style={{padding:'48px',textAlign:'center',border:'1px dashed #1E2A3A',borderRadius:10,fontSize:13,color:'#4B5C70',fontFamily:"'DM Sans',sans-serif"}}>
+          <i data-lucide="shield" style={{width:28,height:28,color:'#2A3347',margin:'0 auto 12px',display:'block'}}></i>
+          Run a scan to recalculate all SHA-256 hashes and detect tampered records
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ── System Prompt Lab ──────────────────────────────────────────────────────────
+const PromptLab = () => {
+  const [active,  setActive]  = React.useState('taskGen');
+  const [prompts, setPrompts] = React.useState(PROMPTS);
+  const [saved,   setSaved]   = React.useState(false);
+  const [testing, setTesting] = React.useState(false);
+  const [testOut, setTestOut] = React.useState('');
+
+  const handleSave = () => { setSaved(true); setTimeout(()=>setSaved(false), 2000); };
+  const handleTest = () => {
+    setTesting(true); setTestOut('');
+    setTimeout(()=>{
+      setTestOut(active==='taskGen'
+        ? `[\n  {"title":"Ethereum Fundamentals","description":"Learn EVM, gas mechanics, and account types.","deadline":"2026-05-15","status":"Pending"},\n  {"title":"Solidity Basics","description":"Write and deploy your first ERC-20 token contract.","deadline":"2026-05-22","status":"Pending"},\n  {"title":"Smart Contract Security","description":"Study reentrancy, overflow, and access control vulnerabilities.","deadline":"2026-05-29","status":"Pending"}\n]`
+        : `{"studentName":"Arjun Mehta","taskTitle":"Ethereum & Solidity Complete Developer Course","completionDate":"2026-04-10","isRelevant":true,"confidence":96}`);
+      setTesting(false);
+    }, 1800);
+  };
+
+  const tabs = [{id:'taskGen',label:'Task Generation'},{id:'verification',label:'Verification / NLP'}];
+
+  return (
+    <div style={{padding:'28px 32px',animation:'fadeIn 200ms ease',display:'flex',flexDirection:'column',height:'calc(100vh - 0px)',boxSizing:'border-box'}}>
+      <div style={{marginBottom:20}}>
+        <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:22,fontWeight:600,color:'#F1F5F9',marginBottom:4}}>System Prompt Lab</div>
+        <div style={{fontSize:13,color:'#64748B',fontFamily:"'DM Sans',sans-serif"}}>Tune the LLM system prompts for task generation and verification logic</div>
+      </div>
+
+      {/* Tabs */}
+      <div style={{display:'flex',gap:4,marginBottom:16,background:'#111827',border:'1px solid #2A3347',borderRadius:7,padding:3,width:'fit-content'}}>
+        {tabs.map(t=>(
+          <button key={t.id} onClick={()=>setActive(t.id)} style={{padding:'6px 16px',borderRadius:5,border:active===t.id?'1px solid #2A3347':'1px solid transparent',background:active===t.id?'#1A2236':'transparent',color:active===t.id?'#F1F5F9':'#64748B',fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,cursor:'pointer',transition:'all 150ms'}}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,flex:1,minHeight:0}}>
+        {/* Editor */}
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#4B5C70',fontFamily:"'DM Sans',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+            <i data-lucide="terminal" style={{width:11,height:11}}></i> System Prompt
+          </div>
+          <textarea
+            value={prompts[active]}
+            onChange={e=>setPrompts(p=>({...p,[active]:e.target.value}))}
+            style={{flex:1,background:'#0B0F1A',border:'1px solid #2A3347',borderRadius:8,color:'#F1F5F9',fontFamily:"'JetBrains Mono',monospace",fontSize:12,padding:'14px 16px',resize:'none',lineHeight:1.7,minHeight:320}}
+          />
+          <div style={{display:'flex',gap:8}}>
+            <button onClick={handleSave} style={{display:'flex',alignItems:'center',gap:6,background:saved?'rgba(16,185,129,0.1)':'#00C2FF',color:saved?'#10B981':'#0B0F1A',border:`1px solid ${saved?'rgba(16,185,129,0.4)':'#00C2FF'}`,borderRadius:6,fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:700,padding:'8px 16px',cursor:'pointer',transition:'all 200ms'}}>
+              <i data-lucide={saved?'check':'save'} style={{width:13,height:13}}></i>{saved?'Saved':'Save Prompt'}
+            </button>
+            <button onClick={handleTest} disabled={testing} style={{display:'flex',alignItems:'center',gap:6,background:'transparent',color:'#6366F1',border:'1px solid rgba(99,102,241,0.4)',borderRadius:6,fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:700,padding:'8px 16px',cursor:testing?'not-allowed':'pointer',opacity:testing?0.7:1}}>
+              {testing?<><span style={{width:11,height:11,border:'2px solid rgba(99,102,241,0.2)',borderTopColor:'#6366F1',borderRadius:'50%',display:'inline-block',animation:'spin 0.7s linear infinite'}}></span>Running…</>:<><i data-lucide="play" style={{width:13,height:13}}></i>Test Prompt</>}
+            </button>
+          </div>
+        </div>
+
+        {/* Output */}
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#4B5C70',fontFamily:"'DM Sans',sans-serif",display:'flex',alignItems:'center',gap:5}}>
+            <i data-lucide="cpu" style={{width:11,height:11}}></i> LLM Output Preview
+          </div>
+          <div style={{flex:1,background:'#0B0F1A',border:'1px solid #1E2A3A',borderRadius:8,padding:'14px 16px',fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:testOut?'#22D3EE':'#2A3347',lineHeight:1.7,overflow:'auto',minHeight:320,whiteSpace:'pre-wrap'}}>
+            {testing && <span style={{color:'#6366F1',animation:'pulse 1s ease-in-out infinite'}}>Calling LLM endpoint…</span>}
+            {!testing && (testOut || '// Output will appear here after test run')}
+          </div>
+          <div style={{padding:'10px 14px',background:'rgba(99,102,241,0.07)',border:'1px solid rgba(99,102,241,0.15)',borderRadius:7,fontSize:11,color:'#94A3B8',fontFamily:"'DM Sans',sans-serif",lineHeight:1.5}}>
+            <strong style={{color:'#818CF8'}}>Tip:</strong> Grading rubric awards 20% for prompt robustness. Ensure JSON mode is enabled and retry logic handles hallucinated responses.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── Root App ──────────────────────────────────────────────────────────────────
+const AdminApp = () => {
+  const [view, setView] = React.useState(localStorage.getItem('sv_admin_view')||'analytics');
+  const [tweaks, setTweaks] = React.useState(false);
+
+  React.useEffect(()=>{ localStorage.setItem('sv_admin_view', view); }, [view]);
+  React.useEffect(()=>{ if(window.lucide) lucide.createIcons(); });
+  React.useEffect(()=>{
+    const h = e => {
+      if(e.data?.type==='__activate_edit_mode') setTweaks(true);
+      if(e.data?.type==='__deactivate_edit_mode') setTweaks(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({type:'__edit_mode_available'}, '*');
+    return ()=>window.removeEventListener('message', h);
+  }, []);
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accentColor":"#F59E0B","showConfidence":true}/*EDITMODE-END*/;
+
+  const screens = {analytics:<Analytics/>, audit:<AuditLog/>, integrity:<IntegrityMonitor/>, prompts:<PromptLab/>};
+
+  return (
+    <div style={{display:'flex',height:'100vh',overflow:'hidden',background:'#0B0F1A'}}>
+      <AdminSidebar view={view} onNav={setView}/>
+      <div style={{marginLeft:220,flex:1,overflowY:'auto',animation:'fadeIn 200ms ease'}}>
+        {screens[view]}
+      </div>
+      {tweaks && (
+        <div style={{position:'fixed',bottom:24,right:24,background:'#1A2236',border:'1px solid #2A3347',borderRadius:10,padding:20,width:220,zIndex:200,boxShadow:'0 8px 32px rgba(0,0,0,0.6)',fontFamily:"'DM Sans',sans-serif"}}>
+          <div style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:13,fontWeight:700,color:'#F1F5F9',marginBottom:14}}>Tweaks</div>
+          <div style={{fontSize:11,color:'#94A3B8',marginBottom:8}}>Navigate to</div>
+          {Object.keys(screens).map(s=>(
+            <button key={s} onClick={()=>setView(s)} style={{display:'block',width:'100%',padding:'6px 10px',borderRadius:5,border:`1px solid ${view===s?'rgba(245,158,11,0.4)':'#2A3347'}`,background:view===s?'rgba(245,158,11,0.08)':'transparent',color:view===s?'#F59E0B':'#64748B',fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,cursor:'pointer',textAlign:'left',marginBottom:4,textTransform:'capitalize'}}>
+              {s==='analytics'?'Analytics':s==='audit'?'Audit Log':s==='integrity'?'Integrity Monitor':'Prompt Lab'}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<AdminApp/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-vault-border;
+  }
+  
+  body {
+    @apply bg-vault-bg text-vault-text font-sans antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-vault-border rounded;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-vault-primary text-vault-bg font-bold py-2 px-4 rounded-lg transition-all hover:bg-cyan-400 hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-vault-card text-vault-text font-semibold py-2 px-4 rounded-lg border border-vault-border transition-all hover:border-vault-muted hover:bg-opacity-50;
+  }
+  
+  .card {
+    @apply bg-vault-card border border-vault-border rounded-xl p-6;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide;
+  }
+  
+  .input-field {
+    @apply w-full bg-vault-bg border border-vault-border rounded-lg px-4 py-2.5 text-vault-text placeholder-vault-muted focus:outline-none focus:border-vault-primary transition-colors;
+  }
+}

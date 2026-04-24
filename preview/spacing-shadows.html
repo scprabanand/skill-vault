@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-base); padding: 24px; font-family: var(--font-body); }
+.grid { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.card { background: var(--bg-elevated); border: 1px solid var(--border-default); border-radius: 8px; width: 100px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.label { font-size: 10px; font-family: var(--font-mono); color: var(--fg-muted); margin-top: 8px; text-align: center; }
+.item { display: flex; flex-direction: column; align-items: center; }
+.focus { outline: none; box-shadow: 0 0 0 2px #0B0F1A, 0 0 0 4px #00C2FF; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="item"><div class="card" style="box-shadow: 0 1px 2px rgba(0,0,0,0.3)"></div><div class="label">shadow-xs</div></div>
+  <div class="item"><div class="card" style="box-shadow: 0 1px 3px rgba(0,0,0,0.4)"></div><div class="label">shadow-sm</div></div>
+  <div class="item"><div class="card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.5)"></div><div class="label">shadow-md</div></div>
+  <div class="item"><div class="card" style="box-shadow: 0 8px 24px rgba(0,0,0,0.55)"></div><div class="label">shadow-lg</div></div>
+  <div class="item"><div class="card" style="box-shadow: 0 16px 48px rgba(0,0,0,0.65)"></div><div class="label">shadow-xl</div></div>
+  <div class="item"><div class="card focus"></div><div class="label">focus ring</div></div>
+</div>
+</body>
+</html>

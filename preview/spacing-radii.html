@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.grid { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+.item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.box { background: var(--bg-elevated); border: 1px solid var(--border-default); width: 48px; height: 48px; }
+.token { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+.val { font-size: 11px; color: var(--fg-secondary); }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="item"><div class="box" style="border-radius:4px"></div><span class="token">--radius-sm</span><span class="val">4px</span></div>
+  <div class="item"><div class="box" style="border-radius:6px"></div><span class="token">--radius-md</span><span class="val">6px</span></div>
+  <div class="item"><div class="box" style="border-radius:8px"></div><span class="token">--radius-lg</span><span class="val">8px — card</span></div>
+  <div class="item"><div class="box" style="border-radius:12px"></div><span class="token">--radius-xl</span><span class="val">12px — modal</span></div>
+  <div class="item"><div class="box" style="border-radius:16px"></div><span class="token">--radius-2xl</span><span class="val">16px</span></div>
+  <div class="item"><div class="box" style="border-radius:9999px;width:72px;height:32px"></div><span class="token">--radius-full</span><span class="val">pill — badge</span></div>
+</div>
+</body>
+</html>

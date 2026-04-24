@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 48" fill="none">
+  
+  <path d="M8 6 L24 2 L40 6 L40 22 C40 32 24 40 24 40 C24 40 8 32 8 22 Z" fill="#00C2FF" opacity="0.15" stroke="#00C2FF" stroke-width="1.5"></path>
+  <path d="M16 21 L21 26 L32 15" stroke="#00C2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  
+  <text x="52" y="30" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700" fill="#F1F5F9" letter-spacing="-0.3">Skill-Vault</text>
+  <text x="168" y="30" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="400" fill="#00C2FF" letter-spacing="-0.3"> Orchestrator</text>
+</svg>

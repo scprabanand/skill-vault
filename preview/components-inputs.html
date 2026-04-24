@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--bg-surface); padding: 20px; font-family: var(--font-body); }
+.row { margin-bottom: 14px; }
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+input, textarea {
+  width: 100%; background: var(--bg-base); border: 1px solid var(--border-default);
+  border-radius: 6px; color: var(--fg-primary); font-family: var(--font-body); font-size: 14px;
+  padding: 9px 12px; transition: border-color 150ms ease, box-shadow 150ms ease; outline: none;
+  box-sizing: border-box;
+}
+input::placeholder, textarea::placeholder { color: var(--fg-muted); }
+input:focus, textarea:focus { border-color: var(--cyan-500); box-shadow: 0 0 0 2px rgba(0,194,255,0.15); }
+input.error { border-color: var(--rose-500); }
+textarea { resize: vertical; min-height: 72px; }
+.field-hint { font-size: 11px; color: var(--fg-muted); margin-top: 4px; }
+.field-error { font-size: 11px; color: var(--rose-500); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="label">Default Input</div>
+  <input type="text" placeholder="e.g. Become a Blockchain Security Researcher">
+</div>
+<div class="row">
+  <div class="label">Focused (simulated)</div>
+  <input type="text" value="Complete Solidity Security Course" style="border-color:var(--cyan-500);box-shadow:0 0 0 2px rgba(0,194,255,0.15)">
+</div>
+<div class="row">
+  <div class="label">Error State</div>
+  <input class="error" type="text" value="not-a-valid-url">
+  <div class="field-error">Please enter a valid URL (GitHub, Coursera, or LinkedIn)</div>
+</div>
+<div class="row">
+  <div class="label">Proof URL Textarea</div>
+  <textarea placeholder="Paste your proof URL here — GitHub commit, Coursera certificate, LinkedIn post…"></textarea>
+  <div class="field-hint">The NLP engine will audit this URL for task relevance.</div>
+</div>
+</body>
+</html>
